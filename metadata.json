@@ -1,0 +1,6 @@
+{
+  "name": "LMS PKL — SMK Ma'rif 1 Sendang Agung",
+  "description": "Aplikasi Learning Management System KBM dan pemantauan Praktik Kerja Lapangan (PKL) tiga bulan untuk SMK Ma'rif 1 Sendang Agung.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

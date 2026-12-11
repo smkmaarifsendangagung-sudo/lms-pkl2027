@@ -1,0 +1,82 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Akses tertutup secara default
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function userDoc() {
+      return firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.email == 'ppdbsmkmaarifsendangagung@gmail.com' ||
+        (firestore.exists(/databases/(default)/documents/users/$(request.auth.uid)) &&
+          userDoc().role == 'admin' && userDoc().active == true)
+      );
+    }
+
+    function isValidAttachmentType() {
+      return request.resource.contentType.matches('image/(jpeg|png|webp)') ||
+             request.resource.contentType == 'application/pdf' ||
+             request.resource.contentType == 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' ||
+             request.resource.contentType == 'application/vnd.openxmlformats-officedocument.presentationml.presentation';
+    }
+
+    function isValidMaxSize() {
+      return request.resource.size > 0 && request.resource.size <= 10 * 1024 * 1024;
+    }
+
+    // Lampiran materi kelas: baca oleh siswa kelas / guru pengampu / admin; tulis oleh guru pengampu / admin
+    match /materials/{classId}/{materialId}/{fileName} {
+      allow read: if isSignedIn() && (
+        isAdmin() ||
+        userDoc().classId == classId ||
+        userDoc().isPengampu == true
+      );
+      allow write: if isSignedIn() && isValidMaxSize() && isValidAttachmentType() && (
+        isAdmin() || userDoc().isPengampu == true
+      );
+    }
+
+    // Lampiran instruksi tugas
+    match /assignments/{classId}/{assignmentId}/{fileName} {
+      allow read: if isSignedIn() && (
+        isAdmin() ||
+        userDoc().classId == classId ||
+        userDoc().isPengampu == true
+      );
+      allow write: if isSignedIn() && isValidMaxSize() && isValidAttachmentType() && (
+        isAdmin() || userDoc().isPengampu == true
+      );
+    }
+
+    // Berkas pengumpulan tugas pribadi siswa: hanya siswa pemilik, guru pengampu tugas, atau admin
+    match /submissions/{assignmentId}/{studentUid}/{fileName} {
+      allow read: if isSignedIn() && (
+        isAdmin() ||
+        request.auth.uid == studentUid ||
+        (firestore.exists(/databases/(default)/documents/assignments/$(assignmentId)) &&
+          firestore.get(/databases/(default)/documents/assignments/$(assignmentId)).data.teacherUid == request.auth.uid)
+      );
+      allow write: if isSignedIn() && request.auth.uid == studentUid && isValidMaxSize() && isValidAttachmentType();
+    }
+
+    // Bukti foto/dokumen jurnal PKL pribadi siswa: hanya siswa pemilik, guru pembimbing penempatan, atau admin
+    match /journals/{placementId}/{studentUid}/{journalId}/{fileName} {
+      allow read: if isSignedIn() && (
+        isAdmin() ||
+        request.auth.uid == studentUid ||
+        (firestore.exists(/databases/(default)/documents/pklPlacements/$(placementId)) &&
+          firestore.get(/databases/(default)/documents/pklPlacements/$(placementId)).data.mentorUid == request.auth.uid)
+      );
+      allow write: if isSignedIn() && request.auth.uid == studentUid && isValidMaxSize() && isValidAttachmentType();
+    }
+  }
+}

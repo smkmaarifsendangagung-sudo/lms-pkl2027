@@ -1,0 +1,368 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Profil pengguna LMS PKL (admin, guru pengampu/pembimbing, siswa).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["admin", "teacher", "student"] },
+        "isPengampu": { "type": "boolean" },
+        "isPembimbing": { "type": "boolean" },
+        "nisOrNip": { "type": "string", "maxLength": 40 },
+        "departmentId": { "type": "string", "maxLength": 64 },
+        "classId": { "type": "string", "maxLength": 64 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "role", "active", "createdAt", "updatedAt"]
+    },
+    "Department": {
+      "title": "Department",
+      "description": "Program keahlian / jurusan SMK Ma'rif 1 Sendang Agung.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 2, "maxLength": 16 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "code", "name", "active", "createdAt", "updatedAt"]
+    },
+    "ClassRoom": {
+      "title": "ClassRoom",
+      "description": "Rombongan belajar / kelas.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "grade": { "type": "string", "maxLength": 16 },
+        "departmentId": { "type": "string", "maxLength": 64 },
+        "homeroomTeacherUid": { "type": "string", "maxLength": 128 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "grade", "departmentId", "active", "createdAt", "updatedAt"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "Mata pelajaran KBM selama masa PKL.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 2, "maxLength": 20 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "departmentId": { "type": "string", "maxLength": 64 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "code", "name", "active", "createdAt", "updatedAt"]
+    },
+    "PklPeriod": {
+      "title": "PklPeriod",
+      "description": "Periode PKL 3 bulan beserta aturan jendela absensi dan daftar hari libur.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "startDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "endDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "lessonDurationMinutes": { "type": "number" },
+        "openBeforeMinutes": { "type": "number" },
+        "lateAfterMinutes": { "type": "number" },
+        "closeAfterMinutes": { "type": "number" },
+        "holidays": { "type": "array" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "startDate", "endDate", "lessonDurationMinutes", "openBeforeMinutes", "lateAfterMinutes", "closeAfterMinutes", "holidays", "active", "createdAt", "updatedAt"]
+    },
+    "Enrollment": {
+      "title": "Enrollment",
+      "description": "Keanggotaan siswa pada kelas dan periode PKL.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentUid": { "type": "string", "maxLength": 128 },
+        "classId": { "type": "string", "maxLength": 64 },
+        "periodId": { "type": "string", "maxLength": 64 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "studentUid", "classId", "periodId", "active", "createdAt", "updatedAt"]
+    },
+    "TeachingAssignment": {
+      "title": "TeachingAssignment",
+      "description": "Penugasan guru pengampu ke kelas dan mata pelajaran.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherUid": { "type": "string", "maxLength": 128 },
+        "classId": { "type": "string", "maxLength": 64 },
+        "subjectId": { "type": "string", "maxLength": 64 },
+        "periodId": { "type": "string", "maxLength": 64 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "teacherUid", "classId", "subjectId", "periodId", "active", "createdAt", "updatedAt"]
+    },
+    "ScheduleTemplate": {
+      "title": "ScheduleTemplate",
+      "description": "Jadwal mingguan KBM per kelas dan nomor jam pelajaran.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "periodId": { "type": "string", "maxLength": 64 },
+        "classId": { "type": "string", "maxLength": 64 },
+        "subjectId": { "type": "string", "maxLength": 64 },
+        "teacherUid": { "type": "string", "maxLength": 128 },
+        "dayOfWeek": { "type": "number" },
+        "periodNo": { "type": "number" },
+        "startTime": { "type": "string", "pattern": "^\\d{2}:\\d{2}$" },
+        "endTime": { "type": "string", "pattern": "^\\d{2}:\\d{2}$" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "periodId", "classId", "subjectId", "teacherUid", "dayOfWeek", "periodNo", "startTime", "endTime", "active", "createdAt", "updatedAt"]
+    },
+    "LessonSession": {
+      "title": "LessonSession",
+      "description": "Sesi KBM deterministik per tanggal, kelas, dan nomor jam pelajaran.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "periodId": { "type": "string", "maxLength": 64 },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "classId": { "type": "string", "maxLength": 64 },
+        "subjectId": { "type": "string", "maxLength": 64 },
+        "periodNo": { "type": "number" },
+        "teacherUid": { "type": "string", "maxLength": 128 },
+        "substituteTeacherUid": { "type": "string", "maxLength": 128 },
+        "startTime": { "type": "string", "pattern": "^\\d{2}:\\d{2}$" },
+        "endTime": { "type": "string", "pattern": "^\\d{2}:\\d{2}$" },
+        "openAt": { "type": "string", "format": "date-time" },
+        "lateAt": { "type": "string", "format": "date-time" },
+        "closeAt": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["Terjadwal", "Berlangsung", "Difinalisasi", "Batal"] },
+        "requiredParticipantUids": { "type": "array" },
+        "cancelReason": { "type": "string", "maxLength": 300 },
+        "finalizedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "periodId", "date", "classId", "subjectId", "periodNo", "teacherUid", "startTime", "endTime", "openAt", "lateAt", "closeAt", "status", "requiredParticipantUids", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Catatan absensi satu peserta pada satu sesi pelajaran.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sessionId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participantRole": { "type": "string", "enum": ["teacher", "student"] },
+        "status": { "type": "string", "enum": ["Hadir", "Terlambat", "Izin", "Sakit", "Alpa"] },
+        "note": { "type": "string", "maxLength": 300 },
+        "recordedByUid": { "type": "string", "maxLength": 128 },
+        "recordedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "sessionId", "participantRole", "status", "recordedByUid", "recordedAt", "updatedAt"]
+    },
+    "Material": {
+      "title": "Material",
+      "description": "Materi pembelajaran kelas berupa teks, tautan, atau berkas.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "periodId": { "type": "string", "maxLength": 64 },
+        "classId": { "type": "string", "maxLength": 64 },
+        "subjectId": { "type": "string", "maxLength": 64 },
+        "teacherUid": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "body": { "type": "string", "maxLength": 8000 },
+        "linkUrl": { "type": "string", "maxLength": 500 },
+        "attachmentName": { "type": "string", "maxLength": 160 },
+        "attachmentUrl": { "type": "string", "maxLength": 600 },
+        "status": { "type": "string", "enum": ["Draf", "Terbit"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "periodId", "classId", "subjectId", "teacherUid", "title", "body", "status", "createdAt", "updatedAt"]
+    },
+    "Assignment": {
+      "title": "Assignment",
+      "description": "Tugas kelas beserta tenggat, nilai maksimum, dan aturan keterlambatan.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "periodId": { "type": "string", "maxLength": 64 },
+        "classId": { "type": "string", "maxLength": 64 },
+        "subjectId": { "type": "string", "maxLength": 64 },
+        "teacherUid": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "instructions": { "type": "string", "maxLength": 8000 },
+        "attachmentName": { "type": "string", "maxLength": 160 },
+        "attachmentUrl": { "type": "string", "maxLength": 600 },
+        "dueAt": { "type": "string", "format": "date-time" },
+        "maxScore": { "type": "number" },
+        "allowLate": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["Draf", "Terbit"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "periodId", "classId", "subjectId", "teacherUid", "title", "instructions", "dueAt", "maxScore", "allowLate", "status", "createdAt", "updatedAt"]
+    },
+    "Submission": {
+      "title": "Submission",
+      "description": "Pengumpulan tugas pribadi siswa beserta bukti kirim, nilai, dan umpan balik.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "assignmentId": { "type": "string", "maxLength": 128 },
+        "classId": { "type": "string", "maxLength": 64 },
+        "subjectId": { "type": "string", "maxLength": 64 },
+        "teacherUid": { "type": "string", "maxLength": 128 },
+        "studentUid": { "type": "string", "maxLength": 128 },
+        "answerText": { "type": "string", "maxLength": 8000 },
+        "linkUrl": { "type": "string", "maxLength": 500 },
+        "attachmentName": { "type": "string", "maxLength": 160 },
+        "attachmentUrl": { "type": "string", "maxLength": 600 },
+        "receiptCode": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["Dikumpulkan", "Terlambat", "Sudah Dinilai"] },
+        "score": { "type": "number" },
+        "feedback": { "type": "string", "maxLength": 2000 },
+        "submittedAt": { "type": "string", "format": "date-time" },
+        "gradedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "assignmentId", "classId", "subjectId", "teacherUid", "studentUid", "receiptCode", "status", "submittedAt", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Pengumuman kelas yang diterbitkan guru pengampu atau admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "maxLength": 64 },
+        "subjectId": { "type": "string", "maxLength": 64 },
+        "authorUid": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "content": { "type": "string", "maxLength": 4000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "classId", "authorUid", "title", "content", "createdAt", "updatedAt"]
+    },
+    "PklSite": {
+      "title": "PklSite",
+      "description": "Data tempat / DUDI Praktik Kerja Lapangan.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "address": { "type": "string", "maxLength": 300 },
+        "contactName": { "type": "string", "maxLength": 100 },
+        "contactPhone": { "type": "string", "maxLength": 40 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "address", "active", "createdAt", "updatedAt"]
+    },
+    "PklPlacement": {
+      "title": "PklPlacement",
+      "description": "Penempatan siswa pada tempat PKL beserta kalender hari kerja dan guru pembimbing.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "periodId": { "type": "string", "maxLength": 64 },
+        "studentUid": { "type": "string", "maxLength": 128 },
+        "classId": { "type": "string", "maxLength": 64 },
+        "siteId": { "type": "string", "maxLength": 64 },
+        "unitKerja": { "type": "string", "maxLength": 120 },
+        "mentorUid": { "type": "string", "maxLength": 128 },
+        "startDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "endDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "workingDays": { "type": "array" },
+        "holidays": { "type": "array" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "periodId", "studentUid", "classId", "siteId", "unitKerja", "mentorUid", "startDate", "endDate", "workingDays", "holidays", "active", "createdAt", "updatedAt"]
+    },
+    "PklJournal": {
+      "title": "PklJournal",
+      "description": "Entri jurnal PKL harian deterministik per penempatan dan tanggal.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "placementId": { "type": "string", "maxLength": 128 },
+        "periodId": { "type": "string", "maxLength": 64 },
+        "studentUid": { "type": "string", "maxLength": 128 },
+        "classId": { "type": "string", "maxLength": 64 },
+        "siteId": { "type": "string", "maxLength": 64 },
+        "mentorUid": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "entryType": { "type": "string", "enum": ["Berkegiatan", "Izin", "Sakit"] },
+        "activities": { "type": "array" },
+        "absenceReason": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["Draf", "Dikirim", "Perlu Revisi", "Disetujui"] },
+        "mentorComment": { "type": "string", "maxLength": 1000 },
+        "history": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "placementId", "periodId", "studentUid", "classId", "siteId", "mentorUid", "date", "entryType", "activities", "status", "history", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Catatan audit koreksi absensi pasca-finalisasi, pembukaan kembali jurnal, dan tindakan administratif.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "entityType": { "type": "string", "enum": ["attendance", "journal", "session", "user"] },
+        "entityId": { "type": "string", "maxLength": 160 },
+        "action": { "type": "string", "maxLength": 80 },
+        "previousStatus": { "type": "string", "maxLength": 60 },
+        "newStatus": { "type": "string", "maxLength": 60 },
+        "reason": { "type": "string", "minLength": 3, "maxLength": 600 },
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "entityType", "entityId", "action", "reason", "actorUid", "actorName", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": { "schema": { "$ref": "#/entities/User" }, "description": "Profil pengguna dan peran RBAC" },
+    "/departments/{departmentId}": { "schema": { "$ref": "#/entities/Department" }, "description": "Master jurusan" },
+    "/classes/{classId}": { "schema": { "$ref": "#/entities/ClassRoom" }, "description": "Master kelas" },
+    "/subjects/{subjectId}": { "schema": { "$ref": "#/entities/Subject" }, "description": "Master mata pelajaran" },
+    "/pklPeriods/{periodId}": { "schema": { "$ref": "#/entities/PklPeriod" }, "description": "Periode PKL 3 bulan" },
+    "/enrollments/{enrollmentId}": { "schema": { "$ref": "#/entities/Enrollment" }, "description": "Keanggotaan siswa di kelas" },
+    "/teachingAssignments/{assignmentId}": { "schema": { "$ref": "#/entities/TeachingAssignment" }, "description": "Penugasan guru pengampu" },
+    "/scheduleTemplates/{templateId}": { "schema": { "$ref": "#/entities/ScheduleTemplate" }, "description": "Jadwal mingguan KBM" },
+    "/lessonSessions/{sessionId}": { "schema": { "$ref": "#/entities/LessonSession" }, "description": "Sesi pelajaran harian" },
+    "/lessonSessions/{sessionId}/attendance/{uid}": { "schema": { "$ref": "#/entities/AttendanceRecord" }, "description": "Catatan absensi peserta per sesi" },
+    "/materials/{materialId}": { "schema": { "$ref": "#/entities/Material" }, "description": "Materi pembelajaran" },
+    "/assignments/{assignmentId}": { "schema": { "$ref": "#/entities/Assignment" }, "description": "Tugas kelas" },
+    "/submissions/{submissionId}": { "schema": { "$ref": "#/entities/Submission" }, "description": "Pengumpulan tugas siswa" },
+    "/announcements/{announcementId}": { "schema": { "$ref": "#/entities/Announcement" }, "description": "Pengumuman kelas" },
+    "/pklSites/{siteId}": { "schema": { "$ref": "#/entities/PklSite" }, "description": "Daftar tempat PKL" },
+    "/pklPlacements/{placementId}": { "schema": { "$ref": "#/entities/PklPlacement" }, "description": "Penempatan PKL siswa" },
+    "/pklJournals/{journalId}": { "schema": { "$ref": "#/entities/PklJournal" }, "description": "Jurnal PKL harian deterministik" },
+    "/auditLogs/{logId}": { "schema": { "$ref": "#/entities/AuditLog" }, "description": "Log audit koreksi resmi" }
+  }
+}
