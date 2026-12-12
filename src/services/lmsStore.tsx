@@ -253,14 +253,16 @@ export function LmsProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     let active = true;
     fetch('/api/time')
-      .then((r) => (r.ok ? r.json() : null))
+      .then((r) =>
+        r.ok && r.headers.get('content-type')?.includes('application/json') ? r.json() : null
+      )
       .then((data) => {
         if (active && data && typeof data.serverNowMs === 'number') {
           setServerOffsetMs(data.serverNowMs - Date.now());
         }
       })
       .catch(() => {
-        // Gunakan jam lokal bila endpoint offline
+        // Gunakan jam lokal bila endpoint Express tidak aktif (mis. hosting statis Vercel)
       });
     return () => {
       active = false;
@@ -615,13 +617,22 @@ export function LmsProvider({ children }: { children: React.ReactNode }) {
           const token = await firebaseUser.getIdToken();
           headers.Authorization = `Bearer ${token}`;
         }
-        const evalRes = await fetch('/api/attendance/evaluate', {
-          method: 'POST',
-          headers,
-          body: JSON.stringify({ session, mode }),
-        });
-        const evalJson = await evalRes.json();
-        const serverNowMs = typeof evalJson.serverNowMs === 'number' ? evalJson.serverNowMs : getNowMs();
+        let serverNowMs = getNowMs();
+        try {
+          const evalRes = await fetch('/api/attendance/evaluate', {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({ session, mode }),
+          });
+          if (evalRes.ok && evalRes.headers.get('content-type')?.includes('application/json')) {
+            const evalJson = await evalRes.json();
+            if (typeof evalJson.serverNowMs === 'number') {
+              serverNowMs = evalJson.serverNowMs;
+            }
+          }
+        } catch {
+          // Fallback aman ke jam klien tersinkronisasi saat di-deploy statis (GitHub / Vercel)
+        }
 
         const existingRecord = dataset.attendance[sessionId]?.[currentUser.uid];
         const participantRole = currentUser.role === 'teacher' ? 'teacher' : 'student';

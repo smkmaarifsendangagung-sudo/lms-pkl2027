@@ -5,9 +5,8 @@ import { buildAttendanceCsv, buildGradesCsv, buildJournalsCsv } from '../domain/
 import { calculateJournalProgress } from '../domain/journal';
 import { formatDateId, toJakartaDateString } from '../domain/time';
 import { useLms } from '../services/lmsStore';
+import { SCHOOL_LOGO_SRC, SchoolLogo } from './SchoolLogo';
 import { EmptyState, SectionHeader, StatusText } from './StatusText';
-
-const CREST_EMBLEM = '/src/assets/images/smk_crest_emblem_1796991126837.jpg';
 
 function downloadCsvFile(filename: string, csvText: string) {
   const blob = new Blob(['\uFEFF' + csvText], { type: 'text/csv;charset=utf-8;' });
@@ -420,28 +419,44 @@ export function ReportsView() {
 
       {/* Dokumen Jurnal Resmi Siap Cetak ke PDF */}
       {showPrintPreview && printableStudent && printablePlacement && (
-        <section className="print-only-full bg-white border border-[#E7E1D8] rounded-xl p-8 space-y-6">
-          <div className="flex items-center gap-4 pb-5 border-b-2 border-[#2C1D14]">
+        <section className="print-only-full relative overflow-hidden bg-white border border-[#E7E1D8] rounded-xl p-8 space-y-6">
+          {/* Watermark Logo Institusi Halus di Latar Dokumen PDF */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute inset-0 flex items-center justify-center z-0"
+          >
             <img
-              src={CREST_EMBLEM}
-              alt="Lambang SMK Ma'rif 1 Sendang Agung"
-              referrerPolicy="no-referrer"
-              className="w-16 h-16 rounded-lg object-cover border border-[#C59B38]"
+              src={SCHOOL_LOGO_SRC}
+              alt=""
+              loading="eager"
+              decoding="sync"
+              className="w-72 h-72 sm:w-96 sm:h-96 object-contain opacity-[0.045] rounded-3xl print-color-exact"
             />
-            <div>
-              <p className="text-xs font-semibold text-[#9A7420]">
+          </div>
+
+          <div className="relative z-10 flex items-center gap-5 pb-5 border-b-2 border-[#2C1D14]">
+            <SchoolLogo
+              size="xl"
+              variant="print"
+              alt="Logo Resmi SMK Ma'rif 1 Sendang Agung"
+            />
+            <div className="space-y-0.5">
+              <p className="text-xs font-semibold tracking-wide text-[#9A7420]">
                 YAYASAN PENDIDIKAN MA&apos;ARIF NU LAMPUNG TENGAH
               </p>
-              <h2 className="text-xl font-bold text-[#241912]">
-                SMK MA&apos;RIF 1 SENDANG AGUNG
+              <h2 className="text-xl sm:text-2xl font-bold text-[#241912]">
+                SMK MA&apos;ARIF 1 SENDANG AGUNG
               </h2>
-              <p className="text-xs text-[#57493F]">
+              <p className="text-xs font-medium text-[#1B3A5C]">
                 LAPORAN JURNAL KEGIATAN PRAKTIK KERJA LAPANGAN (PKL)
+              </p>
+              <p className="text-[11px] text-[#57493F]">
+                Terakreditasi · Program Keahlian Manajemen Perkantoran (MP) &amp; Teknik Komputer Jaringan (TKJ)
               </p>
             </div>
           </div>
 
-          <div className="grid sm:grid-cols-2 gap-4 text-xs border-b border-[#E7E1D8] pb-5">
+          <div className="relative z-10 grid sm:grid-cols-2 gap-4 text-xs border-b border-[#E7E1D8] pb-5">
             <div className="space-y-1">
               <p><span className="text-[#6B5B4E]">Nama Siswa:</span> <strong>{printableStudent.name}</strong></p>
               <p><span className="text-[#6B5B4E]">NIS / Kelas:</span> {printableStudent.nisOrNip ?? '-'} / {classesById[printablePlacement.classId]?.name}</p>
@@ -455,7 +470,7 @@ export function ReportsView() {
             </div>
           </div>
 
-          <div className="overflow-x-auto">
+          <div className="relative z-10 overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="bg-[#FAF8F5] border-y border-[#D8CEC0]">
@@ -509,7 +524,7 @@ export function ReportsView() {
             </table>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 pt-10 text-xs text-center">
+          <div className="relative z-10 grid grid-cols-2 gap-8 pt-10 text-xs text-center">
             <div>
               <p className="text-[#6B5B4E]">Mengetahui, Pembimbing DUDI</p>
               <div className="h-16" />

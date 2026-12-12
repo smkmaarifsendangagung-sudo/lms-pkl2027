@@ -18,6 +18,7 @@ import { calculateJournalProgress } from '../domain/journal';
 import type { NavTabId } from '../domain/rbac';
 import { formatDateId, formatIsoDateTimeJakarta, toJakartaDateString } from '../domain/time';
 import { useLms } from '../services/lmsStore';
+import { SchoolLogo } from './SchoolLogo';
 import { EmptyState, StatusText } from './StatusText';
 
 export function DashboardView({
@@ -92,14 +93,17 @@ export function DashboardView({
     return (
       <div className="space-y-8">
         {/* Ringkasan Identitas Singkat */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-[#E7E1D8]">
-          <div>
-            <p className="text-xs font-semibold text-[#9A7420]">
-              {classesById[currentUser.classId ?? '']?.name ?? 'Siswa PKL'} · {formatDateId(today, true)}
-            </p>
-            <h1 className="text-2xl sm:text-3xl font-bold text-[#241912] mt-1">
-              Selamat belajar, {currentUser.name}
-            </h1>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E7E1D8]">
+          <div className="flex items-center gap-3.5 min-w-0">
+            <SchoolLogo size="md" alt="Logo SMK Ma'rif 1 Sendang Agung" />
+            <div className="min-w-0">
+              <p className="text-xs font-semibold text-[#9A7420] truncate">
+                {classesById[currentUser.classId ?? '']?.name ?? 'Siswa PKL'} · {formatDateId(today, true)}
+              </p>
+              <h1 className="text-xl sm:text-3xl font-bold text-[#241912] mt-0.5 leading-tight">
+                Selamat belajar, {currentUser.name}
+              </h1>
+            </div>
           </div>
           <button
             type="button"
@@ -353,12 +357,17 @@ export function DashboardView({
 
     return (
       <div className="space-y-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-[#E7E1D8]">
-          <div>
-            <p className="text-xs font-semibold text-[#9A7420]">
-              {roleCaption || 'Guru'} · {formatDateId(today, true)}
-            </p>
-            <h1 className="text-2xl sm:text-3xl font-bold text-[#241912] mt-1">{currentUser.name}</h1>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E7E1D8]">
+          <div className="flex items-center gap-3.5 min-w-0">
+            <SchoolLogo size="md" alt="Logo SMK Ma'rif 1 Sendang Agung" />
+            <div className="min-w-0">
+              <p className="text-xs font-semibold text-[#9A7420] truncate">
+                {roleCaption || 'Guru'} · {formatDateId(today, true)}
+              </p>
+              <h1 className="text-xl sm:text-3xl font-bold text-[#241912] mt-0.5 leading-tight">
+                {currentUser.name}
+              </h1>
+            </div>
           </div>
           <div className="flex flex-wrap gap-2">
             {currentUser.isPengampu ? (
@@ -496,14 +505,17 @@ export function DashboardView({
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-[#E7E1D8]">
-        <div>
-          <p className="text-xs font-semibold text-[#9A7420]">
-            Administrator Sekolah · {formatDateId(today, true)}
-          </p>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#241912] mt-1">
-            Ringkasan Tata Kelola LMS &amp; PKL
-          </h1>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E7E1D8]">
+        <div className="flex items-center gap-3.5 min-w-0">
+          <SchoolLogo size="md" alt="Logo SMK Ma'rif 1 Sendang Agung" />
+          <div className="min-w-0">
+            <p className="text-xs font-semibold text-[#9A7420] truncate">
+              Administrator Sekolah · {formatDateId(today, true)}
+            </p>
+            <h1 className="text-xl sm:text-3xl font-bold text-[#241912] mt-0.5 leading-tight">
+              Ringkasan Tata Kelola LMS &amp; PKL
+            </h1>
+          </div>
         </div>
         <button
           type="button"

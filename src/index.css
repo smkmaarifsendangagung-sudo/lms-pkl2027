@@ -28,6 +28,10 @@
 }
 
 @media print {
+  * {
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
   body {
     background: #FFFFFF !important;
     color: #111827 !important;
@@ -41,5 +45,9 @@
     max-width: 100% !important;
     box-shadow: none !important;
     border: none !important;
+  }
+  .print-color-exact {
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
   }
 }

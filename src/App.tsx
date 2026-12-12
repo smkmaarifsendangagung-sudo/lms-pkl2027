@@ -28,9 +28,8 @@ import { KbmView } from './components/KbmView';
 import { LoginView } from './components/LoginView';
 import { MentorInboxView } from './components/MentorInboxView';
 import { ReportsView } from './components/ReportsView';
+import { SchoolLogo } from './components/SchoolLogo';
 import { StudentJournalView } from './components/StudentJournalView';
-
-const CREST_EMBLEM = '/src/assets/images/smk_crest_emblem_1796991126837.jpg';
 
 const NAV_META: Record<
   NavTabId,
@@ -129,12 +128,7 @@ function AppShell() {
       {/* Sidebar Desktop (260px Deep Espresso Walnut) */}
       <aside className="no-print hidden lg:flex lg:flex-col w-[260px] shrink-0 bg-[#2C1D14] text-[#FAF8F5] fixed inset-y-0 left-0 z-30 border-r border-[#3B261B]">
         <div className="p-5 border-b border-white/10 flex items-center gap-3">
-          <img
-            src={CREST_EMBLEM}
-            alt="SMK Ma'rif 1 Sendang Agung"
-            referrerPolicy="no-referrer"
-            className="w-10 h-10 rounded-lg object-cover border border-[#C59B38]/70 shrink-0"
-          />
+          <SchoolLogo size="sm" alt="Logo SMK Ma'rif 1 Sendang Agung" />
           <div className="min-w-0">
             <p className="text-xs font-bold text-white truncate">LMS PKL</p>
             <p className="text-[11px] text-[#E5C675] truncate">SMK Ma&apos;rif 1 Sendang Agung</p>
@@ -200,12 +194,7 @@ function AppShell() {
         {/* Top Bar (Compact 52px di ponsel agar gabungan sticky <= 15%) */}
         <header className="no-print sticky top-0 z-20 h-[52px] lg:h-16 bg-white/95 backdrop-blur-sm border-b border-[#E7E1D8] px-4 lg:px-8 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
-            <img
-              src={CREST_EMBLEM}
-              alt=""
-              referrerPolicy="no-referrer"
-              className="lg:hidden w-8 h-8 rounded-md object-cover border border-[#C59B38]/60 shrink-0"
-            />
+            <SchoolLogo size="xs" decorative className="lg:hidden" />
             <div className="min-w-0">
               <p className="text-sm font-bold text-[#241912] truncate whitespace-nowrap">
                 {NAV_META[activeTab].label}

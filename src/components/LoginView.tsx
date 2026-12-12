@@ -12,9 +12,8 @@ import {
 } from 'lucide-react';
 import { firebaseMeta, isFirebaseConfigValid } from '../firebase';
 import { useLms } from '../services/lmsStore';
-
-const CAMPUS_HERO = '/src/assets/images/smk_campus_hero_1796991126113.jpg';
-const CREST_EMBLEM = '/src/assets/images/smk_crest_emblem_1796991126837.jpg';
+import { SchoolLogo } from './SchoolLogo';
+import campusHeroImg from '../assets/images/smk_campus_hero_1796991126113.jpg';
 
 export function LoginView() {
   const {
@@ -35,7 +34,6 @@ export function LoginView() {
   const [errorMsg, setErrorMsg] = useState('');
   const [infoMsg, setInfoMsg] = useState('');
   const [heroError, setHeroError] = useState(false);
-  const [crestError, setCrestError] = useState(false);
 
   const handleEmailLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -106,7 +104,7 @@ export function LoginView() {
       <aside className="lg:col-span-6 relative bg-[#2C1D14] text-[#FAF8F5] flex flex-col justify-between overflow-hidden min-h-[260px] lg:min-h-screen">
         {!heroError ? (
           <img
-            src={CAMPUS_HERO}
+            src={campusHeroImg}
             alt="Suasana halaman SMK Ma'rif 1 Sendang Agung"
             referrerPolicy="no-referrer"
             onError={() => setHeroError(true)}
@@ -116,19 +114,7 @@ export function LoginView() {
         <div className="absolute inset-0 bg-gradient-to-t from-[#2C1D14] via-[#2C1D14]/75 to-[#142D4C]/65" />
 
         <div className="relative z-10 p-6 sm:p-10 flex items-center gap-4">
-          {!crestError ? (
-            <img
-              src={CREST_EMBLEM}
-              alt="Lambang SMK Ma'rif 1 Sendang Agung"
-              referrerPolicy="no-referrer"
-              onError={() => setCrestError(true)}
-              className="w-14 h-14 rounded-lg object-cover border border-[#C59B38]/60 shrink-0"
-            />
-          ) : (
-            <div className="w-14 h-14 rounded-lg bg-[#1B3A5C] border border-[#C59B38] flex items-center justify-center text-[#E5C675] font-bold text-lg shrink-0">
-              SM
-            </div>
-          )}
+          <SchoolLogo size="lg" alt="Logo Resmi SMK Ma'rif 1 Sendang Agung" />
           <div>
             <p className="text-xs font-medium tracking-wide text-[#E5C675]">
               SMK Ma&apos;rif 1 Sendang Agung
